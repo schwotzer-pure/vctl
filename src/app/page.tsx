@@ -80,7 +80,7 @@ export default function HomePage() {
             </h1>
             <p className="mt-6 max-w-xl text-lg leading-relaxed text-white/85">
               Wir trainieren jeden Mittwoch am Trialplatz Luzern – für
-              Kinder, Jugend und Erwachsene. Vom ersten Balance-Trick bis
+              Kidz, Rookies und Erwachsene. Vom ersten Balance-Trick bis
               zum Swisscup.
             </p>
             <div className="mt-10 flex flex-wrap items-center gap-4">
@@ -112,9 +112,9 @@ export default function HomePage() {
               desc="Festes Training Woche für Woche."
             />
             <QuickFact
-              kicker="3 Gruppen"
-              title="Kinder · Jugend · Erwachsene"
-              desc="Von 16:15 bis 20:15 Uhr."
+              kicker="2 Trainingsblöcke"
+              title="Kidz · Rookies · Erwachsene"
+              desc="Von 17:00 bis 19:30 Uhr."
             />
             <QuickFact
               kicker="Swisscup 2026"

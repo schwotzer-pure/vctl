@@ -18,9 +18,8 @@ type Session = {
 };
 
 const sessions: Session[] = [
-  { time: "16:15 – 17:15", group: "Kids", level: "Einstieg & Grundlagen" },
-  { time: "17:15 – 18:45", group: "Jugend", level: "Rookie bis Advanced" },
-  { time: "19:00 – 20:15", group: "Erwachsene", level: "Alle Levels" },
+  { time: "17:00 – 18:00 Uhr", group: "Kidz · Toddler · Anfänger", level: "Einstieg & Grundlagen" },
+  { time: "18:15 – 19:30 Uhr", group: "Grössere Kidz · Rookies · Erwachsene", level: "Rookie bis Advanced, alle Levels" },
 ];
 
 type PlanRow = {
@@ -29,34 +28,34 @@ type PlanRow = {
   // (damit der Eintrag bis einschließlich letztem Ferientag sichtbar bleibt).
   iso: string;
   kw?: string;
-  junioren?: string;
-  jugend?: string;
-  erwachsene?: string;
+  // Trainer:in für den frühen Block (17:00 – 18:00) und den späten Block (18:15 – 19:30).
+  frueh?: string;
+  spaet?: string;
   note?: string;
   type?: "ferien" | "wettkampf" | "vereinstermin";
 };
 
 const planAprilMai: PlanRow[] = [
-  { date: "Mi, 01.04.", iso: "2026-04-01", kw: "14", junioren: "tbd", jugend: "tbd", erwachsene: "tbd" },
+  { date: "Mi, 01.04.", iso: "2026-04-01", kw: "14", frueh: "tbd", spaet: "tbd" },
   { date: "Mi, 08.04.", iso: "2026-04-08", kw: "15", note: "Osterferien", type: "ferien" },
   { date: "Mi, 15.04.", iso: "2026-04-15", kw: "16", note: "Osterferien", type: "ferien" },
   { date: "So, 19.04.", iso: "2026-04-19", note: "Wettkampf Malvaglia", type: "wettkampf" },
-  { date: "Mi, 22.04.", iso: "2026-04-22", kw: "17", junioren: "tbd", jugend: "tbd", erwachsene: "tbd" },
-  { date: "Mi, 29.04.", iso: "2026-04-29", kw: "18", junioren: "Debi", jugend: "Debi", erwachsene: "Debi" },
-  { date: "Mi, 06.05.", iso: "2026-05-06", kw: "19", junioren: "Debi", jugend: "Debi", erwachsene: "Debi" },
-  { date: "Mi, 13.05.", iso: "2026-05-13", kw: "20", junioren: "Debi", jugend: "Debi", erwachsene: "Debi" },
-  { date: "Mi, 20.05.", iso: "2026-05-20", kw: "21", junioren: "Debi", jugend: "Debi", erwachsene: "Debi" },
-  { date: "Mi, 27.05.", iso: "2026-05-27", kw: "22", junioren: "Debi", jugend: "Debi", erwachsene: "Debi" },
+  { date: "Mi, 22.04.", iso: "2026-04-22", kw: "17", frueh: "tbd", spaet: "tbd" },
+  { date: "Mi, 29.04.", iso: "2026-04-29", kw: "18", frueh: "Debi", spaet: "Debi" },
+  { date: "Mi, 06.05.", iso: "2026-05-06", kw: "19", frueh: "Debi", spaet: "Debi" },
+  { date: "Mi, 13.05.", iso: "2026-05-13", kw: "20", frueh: "Debi", spaet: "Debi" },
+  { date: "Mi, 20.05.", iso: "2026-05-20", kw: "21", frueh: "Debi", spaet: "Debi" },
+  { date: "Mi, 27.05.", iso: "2026-05-27", kw: "22", frueh: "Debi", spaet: "Debi" },
 ];
 
 const planJuniJuli: PlanRow[] = [
-  { date: "Mi, 03.06.", iso: "2026-06-03", kw: "23", junioren: "René", jugend: "Mario", erwachsene: "–" },
+  { date: "Mi, 03.06.", iso: "2026-06-03", kw: "23", frueh: "René", spaet: "–" },
   { date: "Sa, 06.06.", iso: "2026-06-06", note: "Wettkampf Valbirse", type: "wettkampf" },
-  { date: "Mi, 10.06.", iso: "2026-06-10", kw: "24", junioren: "René", jugend: "Mario", erwachsene: "–" },
-  { date: "Mi, 17.06.", iso: "2026-06-17", kw: "25", junioren: "René", jugend: "Mario", erwachsene: "–" },
-  { date: "Mi, 24.06.", iso: "2026-06-24", kw: "26", junioren: "Debi", jugend: "Debi", erwachsene: "Debi" },
+  { date: "Mi, 10.06.", iso: "2026-06-10", kw: "24", frueh: "René", spaet: "–" },
+  { date: "Mi, 17.06.", iso: "2026-06-17", kw: "25", frueh: "René", spaet: "–" },
+  { date: "Mi, 24.06.", iso: "2026-06-24", kw: "26", frueh: "Debi", spaet: "Debi" },
   { date: "So, 28.06.", iso: "2026-06-28", note: "Wettkampf Delémont", type: "wettkampf" },
-  { date: "Mi, 01.07.", iso: "2026-07-01", kw: "27", junioren: "Debi", jugend: "Debi", erwachsene: "Debi" },
+  { date: "Mi, 01.07.", iso: "2026-07-01", kw: "27", frueh: "Debi", spaet: "Debi" },
   // Sommerferien: Enddatum als iso, damit der Eintrag bis zum letzten Ferientag sichtbar bleibt.
   { date: "04.07. – 16.08.", iso: "2026-08-16", note: "Sommerferien – Spezialtraining", type: "ferien" },
 ];
@@ -64,25 +63,25 @@ const planJuniJuli: PlanRow[] = [
 // Trainings nach den Sommerferien. Trainerzuteilung aus Debis Plan:
 // "Debi" = Debi ist im Training, "tbd" = Debi weg (z.B. Wettkampf/Camp), Trainer noch offen.
 const planAugDez: PlanRow[] = [
-  { date: "Mi, 19.08.", iso: "2026-08-19", kw: "34", junioren: "René", jugend: "René", erwachsene: "tbd", note: "Kids- & Jugendtraining zusammengelegt" },
-  { date: "Mi, 26.08.", iso: "2026-08-26", kw: "35", junioren: "René", jugend: "René", erwachsene: "tbd", note: "Kids- & Jugendtraining zusammengelegt" },
-  { date: "Mi, 02.09.", iso: "2026-09-02", kw: "36", junioren: "Debi", jugend: "Debi", erwachsene: "Debi" },
-  { date: "Mi, 09.09.", iso: "2026-09-09", kw: "37", junioren: "Debi", jugend: "Debi", erwachsene: "Debi" },
-  { date: "Mi, 16.09.", iso: "2026-09-16", kw: "38", junioren: "Debi", jugend: "Debi", erwachsene: "Debi" },
-  { date: "Mi, 23.09.", iso: "2026-09-23", kw: "39", junioren: "Debi", jugend: "Debi", erwachsene: "Debi" },
+  { date: "Mi, 19.08.", iso: "2026-08-19", kw: "34", frueh: "René", spaet: "tbd", note: "Kids- & Jugendtraining zusammengelegt" },
+  { date: "Mi, 26.08.", iso: "2026-08-26", kw: "35", frueh: "René", spaet: "tbd", note: "Kids- & Jugendtraining zusammengelegt" },
+  { date: "Mi, 02.09.", iso: "2026-09-02", kw: "36", frueh: "Debi", spaet: "Debi" },
+  { date: "Mi, 09.09.", iso: "2026-09-09", kw: "37", frueh: "Debi", spaet: "Debi" },
+  { date: "Mi, 16.09.", iso: "2026-09-16", kw: "38", frueh: "Debi", spaet: "Debi" },
+  { date: "Mi, 23.09.", iso: "2026-09-23", kw: "39", frueh: "Debi", spaet: "Debi" },
   // Herbstferien: Enddatum als iso, damit der Eintrag bis zum letzten Ferientag sichtbar bleibt.
   { date: "26.09. – 11.10.", iso: "2026-10-11", note: "Herbstferien – Spezialtraining", type: "ferien" },
-  { date: "Mi, 14.10.", iso: "2026-10-14", kw: "42", junioren: "René", jugend: "René", erwachsene: "tbd", note: "Kids- & Jugendtraining zusammengelegt" },
-  { date: "Mi, 21.10.", iso: "2026-10-21", kw: "43", junioren: "Debi", jugend: "Debi", erwachsene: "Debi" },
-  { date: "Mi, 28.10.", iso: "2026-10-28", kw: "44", junioren: "Debi", jugend: "Debi", erwachsene: "Debi" },
-  { date: "Mi, 04.11.", iso: "2026-11-04", kw: "45", junioren: "René", jugend: "René", erwachsene: "tbd", note: "Kids- & Jugendtraining zusammengelegt" },
-  { date: "Mi, 11.11.", iso: "2026-11-11", kw: "46", junioren: "Debi", jugend: "Debi", erwachsene: "Debi" },
-  { date: "Mi, 18.11.", iso: "2026-11-18", kw: "47", junioren: "René", jugend: "René", erwachsene: "tbd", note: "Kids- & Jugendtraining zusammengelegt" },
-  { date: "Mi, 25.11.", iso: "2026-11-25", kw: "48", junioren: "Debi", jugend: "Debi", erwachsene: "Debi" },
-  { date: "Mi, 02.12.", iso: "2026-12-02", kw: "49", junioren: "Debi", jugend: "Debi", erwachsene: "Debi" },
-  { date: "Mi, 09.12.", iso: "2026-12-09", kw: "50", junioren: "Debi", jugend: "Debi", erwachsene: "Debi" },
-  { date: "Mi, 16.12.", iso: "2026-12-16", kw: "51", junioren: "Debi", jugend: "Debi", erwachsene: "Debi" },
-  { date: "Mi, 23.12.", iso: "2026-12-23", kw: "52", junioren: "Debi", jugend: "Debi", erwachsene: "Debi" },
+  { date: "Mi, 14.10.", iso: "2026-10-14", kw: "42", frueh: "René", spaet: "tbd", note: "Kids- & Jugendtraining zusammengelegt" },
+  { date: "Mi, 21.10.", iso: "2026-10-21", kw: "43", frueh: "Debi", spaet: "Debi" },
+  { date: "Mi, 28.10.", iso: "2026-10-28", kw: "44", frueh: "Debi", spaet: "Debi" },
+  { date: "Mi, 04.11.", iso: "2026-11-04", kw: "45", frueh: "René", spaet: "tbd", note: "Kids- & Jugendtraining zusammengelegt" },
+  { date: "Mi, 11.11.", iso: "2026-11-11", kw: "46", frueh: "Debi", spaet: "Debi" },
+  { date: "Mi, 18.11.", iso: "2026-11-18", kw: "47", frueh: "René", spaet: "tbd", note: "Kids- & Jugendtraining zusammengelegt" },
+  { date: "Mi, 25.11.", iso: "2026-11-25", kw: "48", frueh: "Debi", spaet: "Debi" },
+  { date: "Mi, 02.12.", iso: "2026-12-02", kw: "49", frueh: "Debi", spaet: "Debi" },
+  { date: "Mi, 09.12.", iso: "2026-12-09", kw: "50", frueh: "Debi", spaet: "Debi" },
+  { date: "Mi, 16.12.", iso: "2026-12-16", kw: "51", frueh: "Debi", spaet: "Debi" },
+  { date: "Mi, 23.12.", iso: "2026-12-23", kw: "52", frueh: "Debi", spaet: "Debi" },
 ];
 
 // Vereinstermine (kein Training).
@@ -142,13 +141,13 @@ export default function TrainingPage() {
       <PageHeader
         kicker="Training"
         title="Jeden Mittwoch am Trialplatz Luzern."
-        subtitle="Drei Gruppen, zwei Trainer, ein Platz. Wir trainieren fokussiert – mit Platz für Einsteiger*innen und ambitionierte Riders."
+        subtitle="Zwei Trainingsblöcke, zwei Trainer, ein Platz. Wir trainieren fokussiert – mit Platz für Einsteiger*innen und ambitionierte Riders."
         video={{ src: "/training.mp4", objectPosition: "center 30%" }}
       />
 
       {/* Gruppen */}
       <section className="relative z-10 mx-auto max-w-7xl px-6 lg:px-10 pb-16 -mt-14">
-        <div className="grid gap-5 md:grid-cols-3">
+        <div className="grid gap-5 md:grid-cols-2">
           {sessions.map((s) => (
             <div
               key={s.group}
@@ -327,9 +326,8 @@ function PlanTable({ title, rows }: { title: string; rows: PlanRow[] }) {
             <tr className="text-left text-xs font-bold uppercase tracking-wider text-muted">
               <th className="px-6 py-3">Datum</th>
               <th className="px-3 py-3">KW</th>
-              <th className="px-3 py-3">Kids</th>
-              <th className="px-3 py-3">Jugend</th>
-              <th className="px-3 py-3">Erwachsene</th>
+              <th className="px-3 py-3">17:00 Kidz</th>
+              <th className="px-3 py-3">18:15 Grössere Kidz & Erwachsene</th>
               <th className="px-6 py-3">Bemerkung</th>
             </tr>
           </thead>
@@ -351,9 +349,8 @@ function PlanTable({ title, rows }: { title: string; rows: PlanRow[] }) {
                     {r.date}
                   </td>
                   <td className="px-3 py-3 text-muted">{r.kw ?? "—"}</td>
-                  <td className="px-3 py-3 text-ink">{r.junioren ?? "—"}</td>
-                  <td className="px-3 py-3 text-ink">{r.jugend ?? "—"}</td>
-                  <td className="px-3 py-3 text-ink">{r.erwachsene ?? "—"}</td>
+                  <td className="px-3 py-3 text-ink">{r.frueh ?? "—"}</td>
+                  <td className="px-3 py-3 text-ink">{r.spaet ?? "—"}</td>
                   <td className="px-6 py-3 text-muted">
                     {r.type === "wettkampf" && (
                       <span className="mr-2 inline-flex items-center rounded-full bg-emerald-100 px-2 py-0.5 text-[10px] font-bold uppercase tracking-wide text-emerald-700">

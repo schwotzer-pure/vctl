@@ -9,22 +9,16 @@ export const metadata = {
 
 const groups = [
   {
-    group: "Kinder",
-    time: "16:15 – 17:15",
-    age: "ca. 6 – 11 Jahre",
+    group: "Kidz · Toddler · Anfänger",
+    time: "17:00 – 18:00 Uhr",
+    age: "Die Kleinsten und alle, die neu anfangen",
     desc: "Spielerischer Einstieg, Balance, erste Tricks.",
   },
   {
-    group: "Jugend",
-    time: "17:15 – 18:45",
-    age: "ca. 12 – 17 Jahre",
-    desc: "Vom Rookie bis Advanced – ideal zum Reinfinden und Ambitionen entwickeln.",
-  },
-  {
-    group: "Erwachsene",
-    time: "19:00 – 20:15",
-    age: "ab 18 Jahren",
-    desc: "Alle Levels, vom Wiedereinstieg bis zum Advanced-Rider.",
+    group: "Grössere Kidz · Rookies · Erwachsene",
+    time: "18:15 – 19:30 Uhr",
+    age: "Alle Levels, vom Rookie bis Advanced",
+    desc: "Zum Reinfinden, Weiterkommen und Ambitionen entwickeln.",
   },
 ];
 
@@ -81,7 +75,7 @@ export default function ProbetrainingPage() {
           </p>
         </div>
 
-        <div className="mt-8 grid gap-5 md:grid-cols-3">
+        <div className="mt-8 grid gap-5 md:grid-cols-2">
           {groups.map((g) => (
             <div
               key={g.group}
