@@ -1,112 +1,182 @@
-import { GluehweinForm } from "./GluehweinForm";
-import { loadStats } from "./data";
-
-export const dynamic = "force-dynamic";
+import Image from "next/image";
+import Link from "next/link";
 
 export const metadata = {
-  title: "Glühwein-Abend",
+  title: "Glühwein-Abend 2026",
   description:
-    "Melde dich für den VTCL Glühwein-Abend an. Gemütlich, warm und mit der ganzen Trial-Familie.",
-  robots: { index: false, follow: false },
+    "Rückblick auf den Glühwein-Abend des VTCL am Trialplatz Luzern: ein gemütlicher Abend am Feuer mit der ganzen Trial-Familie.",
 };
 
-// Eckdaten des Abends. Hier anpassen, sobald Datum und Ort fix sind.
-const EVENT = {
-  datum: "Mittwoch, 2. Dezember 2026",
-  zeit: "ab 17:00 Uhr",
-  ort: "Trialplatz Luzern",
-  hinweis: "Warm anziehen, wir sind draussen am Feuer.",
-  geissel: "Wer eine Geissel hat, nimmt sie mit.",
-};
+const MITGEBRACHT = [
+  "Glühwein",
+  "Punsch",
+  "Lebkuchen",
+  "Kuchen",
+  "Knabbereien",
+  "Wasser & Süssgetränke",
+];
 
-export default async function GluehweinAbendPage() {
-  const stats = await loadStats();
+type Foto = { src: string; alt: string; hoch?: boolean };
 
+const FOTOS: Foto[] = [
+  { src: "/images/gluehwein-abend/02-feuerkorb.webp", alt: "Gäste sitzen und stehen am Feuerkorb, im Hintergrund die Lichter von Luzern" },
+  { src: "/images/gluehwein-abend/03-schwedenfeuer.webp", alt: "Ein Schwedenfeuer wird entzündet", hoch: true },
+  { src: "/images/gluehwein-abend/06-kids-abendrot.webp", alt: "Kids mit Helm und Bike versammeln sich im Abendrot vor dem Training" },
+  { src: "/images/gluehwein-abend/04-am-feuer.webp", alt: "Gespräche am Feuer mit einer Tasse Glühwein in der Hand" },
+  { src: "/images/gluehwein-abend/07-kids-runde.webp", alt: "Kids auf ihren Trialbikes, Eltern schauen zu" },
+  { src: "/images/gluehwein-abend/05-prost.webp", alt: "Zwei Gäste stossen lachend mit einem warmen Getränk an" },
+  { src: "/images/gluehwein-abend/08-palette.webp", alt: "Ein Fahrer fährt über Paletten, zwei Kids schauen begeistert zu" },
+  { src: "/images/gluehwein-abend/09-kids-feuer.webp", alt: "Kids mit ihren Trialbikes neben dem Schwedenfeuer" },
+];
+
+export default function GluehweinAbendPage() {
   return (
     <>
       <section className="relative overflow-hidden bg-[#140b22] text-white">
-        {/* Nachthimmel: tiefes Violett → Bordeaux, unten warmer Feuerschein */}
-        <div aria-hidden className="pointer-events-none absolute inset-0 bg-night-sky" />
-        <div aria-hidden className="pointer-events-none absolute inset-0 bg-ember-glow" />
+        {/* Foto mit Nachthimmel-Überlagerung */}
+        <div aria-hidden className="pointer-events-none absolute inset-0">
+          <Image
+            src="/images/gluehwein-abend/01-berge-feuer.webp"
+            alt=""
+            fill
+            priority
+            sizes="100vw"
+            className="object-cover object-[center_40%]"
+          />
+        </div>
+        <div
+          aria-hidden
+          className="pointer-events-none absolute inset-0"
+          style={{
+            background:
+              "linear-gradient(100deg, rgba(20,11,34,0.92) 0%, rgba(28,15,51,0.75) 45%, rgba(59,20,64,0.35) 100%)",
+          }}
+        />
+        <div aria-hidden className="pointer-events-none absolute inset-0 bg-ember-glow opacity-80" />
         <Sterne />
         <Schnee />
-
-        {/* Weicher Übergang in die Formular-Fläche */}
         <div
           aria-hidden
           className="pointer-events-none absolute -bottom-px left-0 right-0 h-24"
           style={{ background: "linear-gradient(to bottom, transparent, #2a1236 100%)" }}
         />
 
-        <div className="relative mx-auto grid max-w-7xl items-center gap-12 px-6 pt-32 pb-36 lg:grid-cols-[1.2fr_1fr] lg:px-10 lg:pt-40 lg:pb-48">
+        <div className="relative mx-auto max-w-7xl px-6 pt-32 pb-28 lg:px-10 lg:pt-40 lg:pb-36">
           <div className="max-w-2xl">
             <span className="inline-flex items-center gap-2 rounded-full bg-white/10 px-4 py-1.5 text-xs font-semibold uppercase tracking-[0.2em] ring-1 ring-amber-200/40 backdrop-blur">
               <span className="h-1.5 w-1.5 rounded-full bg-amber-300 shadow-[0_0_10px_2px_rgba(252,211,77,0.8)]" />
-              VTCL · Vereinsabend
+              VTCL · Vereinsabend · Rückblick
             </span>
             <h1 className="mt-6 text-4xl font-black leading-[1.05] tracking-tight sm:text-5xl lg:text-6xl">
               Glühwein-Abend
               <br />
-              <span className="text-gradient-gold">am Feuer.</span>
+              <span className="text-gradient-gold">Danke, es war gemütlich!</span>
             </h1>
             <p className="mt-6 max-w-xl text-lg leading-relaxed text-white/85">
-              Ein gemütlicher Abend für die ganze Trial-Familie: heisser Glühwein,
-              Punsch, Lebkuchen, etwas zu knabbern und viel Zeit zum Plaudern. Bring
-              mit, wen du magst, und sag uns kurz, ob du dabei bist.
+              Am Feuer wärmen, plaudern und den Kids beim Training zuschauen: Der
+              Trialplatz war voller Leben, und dazu gab es den Blick auf die
+              verschneiten Berge. Schön, dass so viele von euch dabei waren.
             </p>
 
-            <dl className="mt-10 grid gap-3 sm:grid-cols-3">
-              <InfoTile icon={<KalenderIcon />} label="Wann" value={EVENT.datum} />
-              <InfoTile icon={<UhrIcon />} label="Zeit" value={EVENT.zeit} />
-              <InfoTile icon={<PinIcon />} label="Wo" value={EVENT.ort} />
+            <dl className="mt-10 grid max-w-lg gap-3 sm:grid-cols-2">
+              <InfoTile icon={<KalenderIcon />} label="Wann" value="Mittwoch, 2. Dezember 2026" />
+              <InfoTile icon={<PinIcon />} label="Wo" value="Trialplatz Luzern" />
             </dl>
-            <p className="mt-4 text-sm text-amber-100/80">{EVENT.hinweis}</p>
-            <p className="mt-2 inline-flex items-center gap-2 rounded-full bg-amber-300/15 px-4 py-2 text-sm font-semibold text-amber-100 ring-1 ring-amber-300/40">
-              <GeisselIcon />
-              {EVENT.geissel}
-            </p>
-
-            <div className="mt-8 flex flex-wrap items-center gap-3">
-              <a
-                href="#anmeldung"
-                className="inline-flex items-center gap-2 rounded-full bg-amber-300 px-7 py-3.5 text-sm font-bold uppercase tracking-wide text-[#2a1236] shadow-lg shadow-amber-500/30 transition hover:bg-amber-200"
-              >
-                Jetzt anmelden
-              </a>
-              <span className="inline-flex items-center gap-2 rounded-full px-4 py-2 text-sm font-semibold text-white/85 ring-1 ring-white/25">
-                <span className="h-2 w-2 rounded-full bg-emerald-400 shadow-[0_0_8px_2px_rgba(52,211,153,0.7)]" />
-                {stats.personen === 0
-                  ? "Noch keine Zusagen. Sei die erste!"
-                  : `Bereits dabei: ${zaehle(stats.personen - stats.kinder, "Erwachsene", "Erwachsener")}, ${zaehle(stats.kinder, "Kinder", "Kind")}`}
-              </span>
-            </div>
-          </div>
-
-          <div className="relative mx-auto hidden w-full max-w-sm lg:block">
-            <Tasse />
           </div>
         </div>
       </section>
 
-      <section
-        id="anmeldung"
-        className="relative -mb-24 bg-[#2a1236] pb-28 pt-2 scroll-mt-24"
-      >
-        <div aria-hidden className="pointer-events-none absolute inset-0 bg-ember-glow opacity-70" />
-        <div className="relative mx-auto max-w-2xl px-6 lg:px-10">
-          <GluehweinForm stats={stats} />
-          <p className="mt-6 text-center text-xs text-white/60">
-            Wir speichern nur Name und Personenzahl, inklusive Kinder, für die Planung. Die Zähler bei den
-            Mitbringseln sind anonym. Niemand sieht, wer was mitnimmt.
-          </p>
+      {/* Dank */}
+      <section className="relative bg-[#2a1236] pb-20 pt-4">
+        <div aria-hidden className="pointer-events-none absolute inset-0 bg-ember-glow opacity-60" />
+        <div className="relative mx-auto max-w-3xl px-6 lg:px-10">
+          <div className="rounded-3xl bg-white p-8 text-center shadow-2xl shadow-[#1b0f2e]/30 ring-1 ring-amber-200/70 sm:p-10">
+            <span className="text-xs font-bold uppercase tracking-[0.25em] text-brand-600">
+              Merci vielmal
+            </span>
+            <h2 className="mt-2 text-2xl font-black tracking-tight text-ink sm:text-3xl">
+              Danke für alles Mitgebrachte
+            </h2>
+            <p className="mx-auto mt-3 max-w-xl text-muted">
+              Ohne euch wäre der Tisch leer geblieben. Danke an alle, die gebacken,
+              eingekauft, Feuer gemacht und mitgefeiert haben. Genau so macht
+              Vereinsleben Freude.
+            </p>
+            <ul className="mx-auto mt-6 flex max-w-xl flex-wrap justify-center gap-2">
+              {MITGEBRACHT.map((m) => (
+                <li
+                  key={m}
+                  className="rounded-full bg-brand-50 px-4 py-1.5 text-sm font-semibold text-brand-700 ring-1 ring-brand-100"
+                >
+                  {m}
+                </li>
+              ))}
+            </ul>
+          </div>
+        </div>
+      </section>
+
+      {/* Bilder */}
+      <section className="mx-auto max-w-7xl px-6 pt-20 pb-16 lg:px-10">
+        <div className="max-w-2xl">
+          <span className="text-xs font-bold uppercase tracking-[0.25em] text-brand-600">
+            Impressionen
+          </span>
+          <h2 className="mt-3 text-3xl font-black tracking-tight text-ink sm:text-4xl">
+            So war der Abend
+          </h2>
+        </div>
+
+        <div className="mt-10 grid auto-rows-[16rem] grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3">
+          {FOTOS.map((f) => (
+            <div
+              key={f.src}
+              className={[
+                "group relative overflow-hidden rounded-2xl ring-1 ring-slate-200",
+                f.hoch ? "row-span-2" : "",
+              ].join(" ")}
+            >
+              <Image
+                src={f.src}
+                alt={f.alt}
+                fill
+                sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 33vw"
+                className="object-cover transition duration-500 ease-out group-hover:scale-[1.04]"
+              />
+            </div>
+          ))}
+        </div>
+      </section>
+
+      {/* Weiter */}
+      <section className="mx-auto max-w-7xl px-6 pb-8 lg:px-10">
+        <div className="flex flex-col items-start justify-between gap-6 rounded-3xl bg-slate-50 p-8 ring-1 ring-slate-100 sm:flex-row sm:items-center sm:p-10">
+          <div>
+            <h3 className="text-2xl font-black tracking-tight text-ink">
+              Lust, selbst aufs Bike zu steigen?
+            </h3>
+            <p className="mt-2 text-sm text-muted">
+              Jeden Mittwoch am Trialplatz Luzern. Das erste Training ist gratis.
+            </p>
+          </div>
+          <div className="flex flex-wrap gap-3">
+            <Link
+              href="/probetraining#anmeldung"
+              className="inline-flex items-center rounded-full bg-brand-600 px-6 py-3 text-sm font-bold uppercase tracking-wide text-white transition hover:bg-brand-700"
+            >
+              Probetraining
+            </Link>
+            <Link
+              href="/training"
+              className="inline-flex items-center rounded-full px-6 py-3 text-sm font-bold uppercase tracking-wide text-ink ring-1 ring-slate-300 transition hover:bg-white"
+            >
+              Trainingszeiten
+            </Link>
+          </div>
         </div>
       </section>
     </>
   );
-}
-
-function zaehle(n: number, mehrzahl: string, einzahl: string) {
-  return `${n} ${n === 1 ? einzahl : mehrzahl}`;
 }
 
 function InfoTile({
@@ -192,105 +262,11 @@ function Sterne() {
   );
 }
 
-/** Dampfende Glühwein-Tasse als Illustration. */
-function Tasse() {
-  return (
-    <svg
-      viewBox="0 0 320 340"
-      className="h-auto w-full drop-shadow-[0_30px_50px_rgba(251,146,60,0.35)]"
-      aria-hidden
-    >
-      <defs>
-        <linearGradient id="mug" x1="0" y1="0" x2="0" y2="1">
-          <stop offset="0" stopColor="#fde68a" />
-          <stop offset="1" stopColor="#f59e0b" />
-        </linearGradient>
-        <linearGradient id="wine" x1="0" y1="0" x2="0" y2="1">
-          <stop offset="0" stopColor="#b91c1c" />
-          <stop offset="1" stopColor="#7f1d1d" />
-        </linearGradient>
-        <linearGradient id="steam" x1="0" y1="1" x2="0" y2="0">
-          <stop offset="0" stopColor="#fff" stopOpacity="0.55" />
-          <stop offset="1" stopColor="#fff" stopOpacity="0" />
-        </linearGradient>
-      </defs>
-
-      {/* Dampf */}
-      <g className="steam" fill="none" stroke="url(#steam)" strokeWidth="10" strokeLinecap="round">
-        <path className="steam-1" d="M120 120c-20-25 20-45 0-70" />
-        <path className="steam-2" d="M160 110c-20-25 20-45 0-70" />
-        <path className="steam-3" d="M200 120c-20-25 20-45 0-70" />
-      </g>
-
-      {/* Henkel */}
-      <path
-        d="M236 170c40 0 60 20 60 50s-20 50-60 50"
-        fill="none"
-        stroke="url(#mug)"
-        strokeWidth="22"
-        strokeLinecap="round"
-      />
-      <path
-        d="M236 170c40 0 60 20 60 50s-20 50-60 50"
-        fill="none"
-        stroke="#fff"
-        strokeOpacity="0.25"
-        strokeWidth="6"
-        strokeLinecap="round"
-      />
-
-      {/* Tasse */}
-      <path
-        d="M80 140h160c8 0 14 6 13 14l-10 130c-1 12-10 20-22 20H99c-12 0-21-8-22-20L67 154c-1-8 5-14 13-14z"
-        fill="url(#mug)"
-      />
-      <ellipse cx="160" cy="140" rx="80" ry="16" fill="#fef3c7" />
-      <ellipse cx="160" cy="140" rx="68" ry="11" fill="url(#wine)" />
-      {/* Orangenscheibe */}
-      <circle cx="190" cy="138" r="9" fill="#fb923c" />
-      <circle cx="190" cy="138" r="6" fill="#fdba74" />
-      {/* Zimtstange */}
-      <rect x="126" y="118" width="6" height="40" rx="3" fill="#92400e" transform="rotate(-20 129 138)" />
-      {/* Sternanis */}
-      <path
-        d="M150 132l3 6 6 1-4 4 1 6-6-3-6 3 1-6-4-4 6-1z"
-        fill="#78350f"
-        opacity="0.9"
-      />
-
-      {/* Dekor: Schneeflocken auf der Tasse */}
-      <g stroke="#fff" strokeOpacity="0.7" strokeWidth="3" strokeLinecap="round">
-        <path d="M120 210v30M105 225h30M110 214l20 22M130 214l-20 22" />
-        <path d="M195 240v22M184 251h22M188 243l14 16M202 243l-14 16" />
-      </g>
-    </svg>
-  );
-}
-
-function GeisselIcon() {
-  return (
-    <svg viewBox="0 0 24 24" width={16} height={16} fill="none" stroke="currentColor" strokeWidth={2} strokeLinecap="round" strokeLinejoin="round" aria-hidden>
-      <path d="M4 20l5-5" />
-      <path d="M9 15c2-2 1-5 3-7s5-1 7-3" />
-      <path d="M19 5l1-1" />
-    </svg>
-  );
-}
-
 function KalenderIcon() {
   return (
     <svg viewBox="0 0 24 24" width={18} height={18} fill="none" stroke="currentColor" strokeWidth={2} strokeLinecap="round" strokeLinejoin="round">
       <rect x="3" y="5" width="18" height="16" rx="2" />
       <path d="M16 3v4M8 3v4M3 11h18" />
-    </svg>
-  );
-}
-
-function UhrIcon() {
-  return (
-    <svg viewBox="0 0 24 24" width={18} height={18} fill="none" stroke="currentColor" strokeWidth={2} strokeLinecap="round" strokeLinejoin="round">
-      <circle cx="12" cy="12" r="9" />
-      <path d="M12 7v5l3 2" />
     </svg>
   );
 }

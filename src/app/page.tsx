@@ -211,6 +211,39 @@ export default function HomePage() {
         </div>
       </section>
 
+      {/* Vereinsabend */}
+      <section className="mx-auto max-w-7xl px-6 lg:px-10 pb-24">
+        <Link
+          href="/gluehwein-abend"
+          className="group grid overflow-hidden rounded-3xl bg-[#1c0f33] text-white ring-1 ring-slate-200 transition hover:shadow-xl hover:shadow-slate-900/20 md:grid-cols-2"
+        >
+          <div className="relative aspect-[4/3] md:aspect-auto md:min-h-[20rem]">
+            <Image
+              src="/images/gluehwein-abend/02-feuerkorb.webp"
+              alt="Gäste am Feuerkorb beim Glühwein-Abend des VTCL"
+              fill
+              sizes="(max-width: 768px) 100vw, 50vw"
+              className="object-cover transition duration-500 ease-out group-hover:scale-[1.03]"
+            />
+          </div>
+          <div className="flex flex-col justify-center p-8 sm:p-12">
+            <span className="text-xs font-bold uppercase tracking-[0.25em] text-amber-300">
+              Vereinsabend
+            </span>
+            <h2 className="mt-3 text-3xl font-black tracking-tight sm:text-4xl">
+              Glühwein-Abend am Feuer
+            </h2>
+            <p className="mt-4 text-white/80">
+              Am 2. Dezember haben wir mit der ganzen Trial-Familie am Feuer
+              gefeiert. Danke, es war gemütlich! Hier gibt es Bilder vom Abend.
+            </p>
+            <span className="mt-6 inline-flex items-center gap-2 text-sm font-bold uppercase tracking-wide text-amber-300">
+              Zum Rückblick <ArrowRight />
+            </span>
+          </div>
+        </Link>
+      </section>
+
       {/* CTA */}
       <section className="mx-auto max-w-7xl px-6 lg:px-10 pb-24">
         <div className="relative overflow-hidden rounded-3xl bg-hero-gradient px-8 py-14 text-white sm:px-14 sm:py-20">
