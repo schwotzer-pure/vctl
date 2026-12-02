@@ -51,6 +51,11 @@ export function SiteFooter() {
                 Probetraining
               </Link>
             </li>
+            <li>
+              <Link href="/verein/vereinsleben" className="hover:text-brand-600">
+                Vereinsleben
+              </Link>
+            </li>
           </ul>
         </div>
 
