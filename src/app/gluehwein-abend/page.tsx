@@ -127,7 +127,22 @@ export default function GluehweinAbendPage() {
           </h2>
         </div>
 
-        <div className="mt-10 grid auto-rows-[16rem] grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3">
+        <figure className="mt-10 overflow-hidden rounded-3xl ring-1 ring-slate-200">
+          <div className="relative aspect-[4/3] sm:aspect-[16/10]">
+            <Image
+              src="/images/gluehwein-abend/00-gruppenbild.webp"
+              alt="Gruppenbild aller Kids, Eltern, Trainer und Gäste am Glühwein-Abend auf dem Trialplatz"
+              fill
+              sizes="(max-width: 1280px) 100vw, 1216px"
+              className="object-cover object-[center_72%]"
+            />
+          </div>
+          <figcaption className="bg-slate-50 px-6 py-4 text-sm text-muted">
+            Alle zusammen: Kids, Eltern, Trainer und Freunde vom VTCL.
+          </figcaption>
+        </figure>
+
+        <div className="mt-4 grid auto-rows-[16rem] grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3">
           {FOTOS.map((f) => (
             <div
               key={f.src}
