@@ -1,3 +1,5 @@
+import Image from "next/image";
+import Link from "next/link";
 import { PageHeader } from "@/components/page-header";
 import { MitgliedschaftForm } from "./MitgliedschaftForm";
 
@@ -100,6 +102,40 @@ export default function VereinPage() {
             />
           </div>
         </div>
+      </section>
+
+      {/* Vereinsleben */}
+      <section className="mx-auto max-w-7xl px-6 lg:px-10 pb-20">
+        <Link
+          href="/verein/vereinsleben"
+          className="group grid overflow-hidden rounded-3xl bg-[#1c0f33] text-white ring-1 ring-slate-200 transition hover:shadow-xl hover:shadow-slate-900/20 md:grid-cols-2"
+        >
+          <div className="relative aspect-[4/3] md:aspect-auto md:min-h-[18rem]">
+            <Image
+              src="/images/gluehwein-abend/00-gruppenbild.webp"
+              alt="Gruppenbild vom Glühwein-Abend des VTCL"
+              fill
+              sizes="(max-width: 768px) 100vw, 50vw"
+              className="object-cover object-[center_70%] transition duration-500 ease-out group-hover:scale-[1.03]"
+            />
+          </div>
+          <div className="flex flex-col justify-center p-8 sm:p-12">
+            <span className="text-xs font-bold uppercase tracking-[0.25em] text-amber-300">
+              Vereinsleben
+            </span>
+            <h2 className="mt-3 text-3xl font-black tracking-tight">
+              Mehr als Training.
+            </h2>
+            <p className="mt-4 text-white/80">
+              Neben dem Training treffen wir uns zu gemeinsamen Anlässen.
+              Zuletzt am Glühwein-Abend am 2. Dezember. Hier gibt es Bilder und
+              einen Rückblick.
+            </p>
+            <span className="mt-6 text-sm font-bold uppercase tracking-wide text-amber-300">
+              Zum Vereinsleben →
+            </span>
+          </div>
+        </Link>
       </section>
 
       {/* Vorstand */}

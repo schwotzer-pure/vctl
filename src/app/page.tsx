@@ -214,7 +214,7 @@ export default function HomePage() {
       {/* Vereinsabend */}
       <section className="mx-auto max-w-7xl px-6 lg:px-10 pb-24">
         <Link
-          href="/gluehwein-abend"
+          href="/verein/vereinsleben"
           className="group grid overflow-hidden rounded-3xl bg-[#1c0f33] text-white ring-1 ring-slate-200 transition hover:shadow-xl hover:shadow-slate-900/20 md:grid-cols-2"
         >
           <div className="relative aspect-[4/3] md:aspect-auto md:min-h-[20rem]">
@@ -238,7 +238,7 @@ export default function HomePage() {
               gefeiert. Danke, es war gemütlich! Hier gibt es Bilder vom Abend.
             </p>
             <span className="mt-6 inline-flex items-center gap-2 text-sm font-bold uppercase tracking-wide text-amber-300">
-              Zum Rückblick <ArrowRight />
+              Zum Vereinsleben <ArrowRight />
             </span>
           </div>
         </Link>

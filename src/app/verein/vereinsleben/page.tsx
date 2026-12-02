@@ -2,9 +2,9 @@ import Image from "next/image";
 import Link from "next/link";
 
 export const metadata = {
-  title: "Glühwein-Abend 2026",
+  title: "Vereinsleben",
   description:
-    "Rückblick auf den Glühwein-Abend des VTCL am Trialplatz Luzern: ein gemütlicher Abend am Feuer mit der ganzen Trial-Familie.",
+    "Vereinsleben beim VTCL: gemeinsame Anlässe neben dem Training, zuletzt der Glühwein-Abend am Trialplatz Luzern.",
 };
 
 const MITGEBRACHT = [
@@ -29,7 +29,7 @@ const FOTOS: Foto[] = [
   { src: "/images/gluehwein-abend/09-kids-feuer.webp", alt: "Kids mit ihren Trialbikes neben dem Schwedenfeuer" },
 ];
 
-export default function GluehweinAbendPage() {
+export default function VereinslebenPage() {
   return (
     <>
       <section className="relative overflow-hidden bg-[#140b22] text-white">
@@ -65,21 +65,21 @@ export default function GluehweinAbendPage() {
           <div className="max-w-2xl">
             <span className="inline-flex items-center gap-2 rounded-full bg-white/10 px-4 py-1.5 text-xs font-semibold uppercase tracking-[0.2em] ring-1 ring-amber-200/40 backdrop-blur">
               <span className="h-1.5 w-1.5 rounded-full bg-amber-300 shadow-[0_0_10px_2px_rgba(252,211,77,0.8)]" />
-              VTCL · Vereinsabend · Rückblick
+              Verein
             </span>
             <h1 className="mt-6 text-4xl font-black leading-[1.05] tracking-tight sm:text-5xl lg:text-6xl">
-              Glühwein-Abend
+              Vereinsleben
               <br />
-              <span className="text-gradient-gold">Danke, es war gemütlich!</span>
+              <span className="text-gradient-gold">Mehr als Training.</span>
             </h1>
             <p className="mt-6 max-w-xl text-lg leading-relaxed text-white/85">
-              Am Feuer wärmen, plaudern und den Kids beim Training zuschauen: Der
-              Trialplatz war voller Leben, und dazu gab es den Blick auf die
-              verschneiten Berge. Schön, dass so viele von euch dabei waren.
+              Beim VTCL gehören Kids, Eltern, Geschwister und Freunde dazu. Neben
+              dem Training treffen wir uns zu Anlässen, bei denen das Miteinander
+              im Mittelpunkt steht.
             </p>
 
             <dl className="mt-10 grid max-w-lg gap-3 sm:grid-cols-2">
-              <InfoTile icon={<KalenderIcon />} label="Wann" value="Mittwoch, 2. Dezember 2026" />
+              <InfoTile icon={<KalenderIcon />} label="Zuletzt" value="Glühwein-Abend, 2. Dezember 2026" />
               <InfoTile icon={<PinIcon />} label="Wo" value="Trialplatz Luzern" />
             </dl>
           </div>
@@ -92,13 +92,18 @@ export default function GluehweinAbendPage() {
         <div className="relative mx-auto max-w-3xl px-6 lg:px-10">
           <div className="rounded-3xl bg-white p-8 text-center shadow-2xl shadow-[#1b0f2e]/30 ring-1 ring-amber-200/70 sm:p-10">
             <span className="text-xs font-bold uppercase tracking-[0.25em] text-brand-600">
-              Merci vielmal
+              Glühwein-Abend · 2. Dezember 2026
             </span>
             <h2 className="mt-2 text-2xl font-black tracking-tight text-ink sm:text-3xl">
-              Danke für alles Mitgebrachte
+              Danke, es war gemütlich!
             </h2>
             <p className="mx-auto mt-3 max-w-xl text-muted">
-              Ohne euch wäre der Tisch leer geblieben. Danke an alle, die gebacken,
+              Am Feuer wärmen, plaudern und den Kids beim Training zuschauen: Der
+              Trialplatz war voller Leben, und dazu gab es den Blick auf die
+              verschneiten Berge. Schön, dass so viele von euch dabei waren.
+            </p>
+            <p className="mx-auto mt-3 max-w-xl text-muted">
+              Danke für alles Mitgebrachte. Ohne euch wäre der Tisch leer geblieben. Danke an alle, die gebacken,
               eingekauft, Feuer gemacht und mitgefeiert haben. Genau so macht
               Vereinsleben Freude.
             </p>
@@ -123,7 +128,7 @@ export default function GluehweinAbendPage() {
             Impressionen
           </span>
           <h2 className="mt-3 text-3xl font-black tracking-tight text-ink sm:text-4xl">
-            So war der Abend
+            So war der Glühwein-Abend
           </h2>
         </div>
 
