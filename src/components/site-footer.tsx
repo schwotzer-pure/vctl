@@ -60,7 +60,8 @@ export function SiteFooter() {
           </h4>
           <ul className="mt-4 space-y-2 text-sm text-muted">
             <li>Mittwochs · Trialplatz Luzern</li>
-            <li>Junioren · Jugend · Erwachsene</li>
+            <li>17:00 Kidz · Toddler · Anfänger</li>
+            <li>18:15 Grössere Kidz · Rookies · Erwachsene</li>
             <li>Trainer: Debi & René</li>
           </ul>
         </div>

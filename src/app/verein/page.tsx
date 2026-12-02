@@ -72,7 +72,7 @@ export default function VereinPage() {
               Der Velo- & Trial Club Luzern (VTCL) wurde 2012 gegründet und
               fördert Velotrial auf allen Niveaus – vom ersten Probetraining bis
               zum Swisscup. Wir trainieren jeden Mittwoch am Trialplatz Luzern
-              in strukturierten Gruppen für Junioren, Jugend und Erwachsene.
+              in zwei Trainingsblöcken für Kidz, Rookies und Erwachsene.
             </p>
             <p className="mt-4 text-sm leading-relaxed text-muted">
               Unser Fokus liegt auf Freude am Sport, gegenseitiger Unterstützung

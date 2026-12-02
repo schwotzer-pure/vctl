@@ -8,9 +8,8 @@ export type FormState = {
 };
 
 const groupLabels: Record<string, string> = {
-  junioren: "Kinder (6–11 Jahre)",
-  jugend: "Jugend (12–17 Jahre)",
-  erwachsene: "Erwachsene (ab 18 Jahren)",
+  frueh: "17:00 – 18:00 Uhr: Kidz · Toddler · Anfänger",
+  spaet: "18:15 – 19:30 Uhr: Grössere Kidz · Rookies · Erwachsene",
   unsicher: "Bin mir unsicher",
 };
 
