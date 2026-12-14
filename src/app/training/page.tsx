@@ -84,6 +84,67 @@ const planAugDez: PlanRow[] = [
   { date: "Mi, 23.12.", iso: "2026-12-23", kw: "52", frueh: "Debi", spaet: "Debi" },
 ];
 
+// Trainings 2027. Debi = Standard, René übernimmt einzelne Tage (beide Blöcke).
+// Ferien gemäss Schulferien Kanton Luzern 2027, Feiertage trainingsfrei.
+const planJanMaerz2027: PlanRow[] = [
+  { date: "Mi, 06.01.", iso: "2027-01-06", kw: "1", frueh: "Debi", spaet: "Debi" },
+  { date: "Mi, 13.01.", iso: "2027-01-13", kw: "2", frueh: "Debi", spaet: "Debi" },
+  { date: "Mi, 20.01.", iso: "2027-01-20", kw: "3", frueh: "Debi", spaet: "Debi" },
+  { date: "Mi, 27.01.", iso: "2027-01-27", kw: "4", frueh: "Debi", spaet: "Debi" },
+  // Fasnachtsferien: Enddatum als iso, damit der Eintrag bis zum letzten Ferientag sichtbar bleibt.
+  { date: "30.01. – 14.02.", iso: "2027-02-14", note: "Fasnachtsferien – Spezialtraining", type: "ferien" },
+  { date: "Mi, 17.02.", iso: "2027-02-17", kw: "7", frueh: "Debi", spaet: "Debi" },
+  { date: "Mi, 24.02.", iso: "2027-02-24", kw: "8", frueh: "Debi", spaet: "Debi" },
+  { date: "Mi, 03.03.", iso: "2027-03-03", kw: "9", frueh: "Debi", spaet: "Debi" },
+  { date: "Mi, 10.03.", iso: "2027-03-10", kw: "10", frueh: "Debi", spaet: "Debi" },
+  { date: "Mi, 17.03.", iso: "2027-03-17", kw: "11", frueh: "Debi", spaet: "Debi" },
+  { date: "Mi, 24.03.", iso: "2027-03-24", kw: "12", frueh: "René", spaet: "René" },
+  // Osterferien: Enddatum als iso, damit der Eintrag bis zum letzten Ferientag sichtbar bleibt.
+  { date: "26.03. – 11.04.", iso: "2027-04-11", note: "Osterferien – Spezialtraining", type: "ferien" },
+];
+
+const planAprJuni2027: PlanRow[] = [
+  { date: "Mi, 14.04.", iso: "2027-04-14", kw: "15", frueh: "Debi", spaet: "Debi" },
+  { date: "Mi, 21.04.", iso: "2027-04-21", kw: "16", frueh: "Debi", spaet: "Debi" },
+  { date: "Mi, 28.04.", iso: "2027-04-28", kw: "17", frueh: "Debi", spaet: "Debi" },
+  { date: "Mi, 05.05.", iso: "2027-05-05", kw: "18", frueh: "René", spaet: "René" },
+  { date: "Mi, 12.05.", iso: "2027-05-12", kw: "19", frueh: "René", spaet: "René" },
+  { date: "Mi, 19.05.", iso: "2027-05-19", kw: "20", frueh: "René", spaet: "René" },
+  { date: "Mi, 26.05.", iso: "2027-05-26", kw: "21", frueh: "Debi", spaet: "Debi" },
+  { date: "Mi, 02.06.", iso: "2027-06-02", kw: "22", frueh: "Debi", spaet: "Debi" },
+  { date: "Mi, 09.06.", iso: "2027-06-09", kw: "23", frueh: "Debi", spaet: "Debi" },
+  { date: "Mi, 16.06.", iso: "2027-06-16", kw: "24", frueh: "Debi", spaet: "Debi" },
+  { date: "Mi, 23.06.", iso: "2027-06-23", kw: "25", frueh: "Debi", spaet: "Debi" },
+  { date: "Mi, 30.06.", iso: "2027-06-30", kw: "26", frueh: "Debi", spaet: "Debi" },
+];
+
+const planJuliSept2027: PlanRow[] = [
+  // Sommerferien: Enddatum als iso, damit der Eintrag bis zum letzten Ferientag sichtbar bleibt.
+  { date: "03.07. – 15.08.", iso: "2027-08-15", note: "Sommerferien – Spezialtraining", type: "ferien" },
+  { date: "Mi, 18.08.", iso: "2027-08-18", kw: "33", frueh: "Debi", spaet: "Debi" },
+  { date: "Mi, 25.08.", iso: "2027-08-25", kw: "34", frueh: "Debi", spaet: "Debi" },
+  { date: "Mi, 01.09.", iso: "2027-09-01", kw: "35", frueh: "René", spaet: "René" },
+  { date: "Mi, 08.09.", iso: "2027-09-08", kw: "36", frueh: "Debi", spaet: "Debi" },
+  { date: "Mi, 15.09.", iso: "2027-09-15", kw: "37", frueh: "Debi", spaet: "Debi" },
+  { date: "Mi, 22.09.", iso: "2027-09-22", kw: "38", frueh: "René", spaet: "René" },
+  // Herbstferien: Enddatum als iso, damit der Eintrag bis zum letzten Ferientag sichtbar bleibt.
+  { date: "25.09. – 10.10.", iso: "2027-10-10", note: "Herbstferien – Spezialtraining", type: "ferien" },
+];
+
+const planOktDez2027: PlanRow[] = [
+  { date: "Mi, 13.10.", iso: "2027-10-13", kw: "41", frueh: "Debi", spaet: "Debi" },
+  { date: "Mi, 20.10.", iso: "2027-10-20", kw: "42", frueh: "Debi", spaet: "Debi" },
+  { date: "Mi, 27.10.", iso: "2027-10-27", kw: "43", frueh: "Debi", spaet: "Debi" },
+  { date: "Mi, 03.11.", iso: "2027-11-03", kw: "44", frueh: "Debi", spaet: "Debi" },
+  { date: "Mi, 10.11.", iso: "2027-11-10", kw: "45", frueh: "Debi", spaet: "Debi" },
+  { date: "Mi, 17.11.", iso: "2027-11-17", kw: "46", frueh: "Debi", spaet: "Debi" },
+  { date: "Mi, 24.11.", iso: "2027-11-24", kw: "47", frueh: "Debi", spaet: "Debi" },
+  { date: "Mi, 01.12.", iso: "2027-12-01", kw: "48", frueh: "Debi", spaet: "Debi" },
+  { date: "Mi, 08.12.", iso: "2027-12-08", kw: "49", note: "Feiertag Maria Empfängnis – kein Training", type: "ferien" },
+  { date: "Mi, 15.12.", iso: "2027-12-15", kw: "50", frueh: "Debi", spaet: "Debi" },
+  // Weihnachtsferien: Enddatum als iso, damit der Eintrag bis zum letzten Ferientag sichtbar bleibt.
+  { date: "18.12. – 02.01.", iso: "2028-01-02", note: "Weihnachtsferien – Spezialtraining", type: "ferien" },
+];
 // Vereinstermine (kein Training).
 const planVereinstermine: PlanRow[] = [
   { date: "Fr, 19.03.2027", iso: "2027-03-19", note: "Generalversammlung VTCL", type: "vereinstermin" },
@@ -107,11 +168,19 @@ export default function TrainingPage() {
   const aprilMai = upcoming(planAprilMai);
   const juniJuli = upcoming(planJuniJuli);
   const augDez = upcoming(planAugDez);
+  const janMaerz2027 = upcoming(planJanMaerz2027);
+  const aprJuni2027 = upcoming(planAprJuni2027);
+  const juliSept2027 = upcoming(planJuliSept2027);
+  const oktDez2027 = upcoming(planOktDez2027);
   const vereinstermine = upcoming(planVereinstermine);
   const hasPlan =
     aprilMai.length > 0 ||
     juniJuli.length > 0 ||
     augDez.length > 0 ||
+    janMaerz2027.length > 0 ||
+    aprJuni2027.length > 0 ||
+    juliSept2027.length > 0 ||
+    oktDez2027.length > 0 ||
     vereinstermine.length > 0;
 
   // Ferien: Endedatum als ISO zum Filtern. Nur noch anzeigen solange laufend/zukünftig.
@@ -133,6 +202,36 @@ export default function TrainingPage() {
       dates: "SA 26. September – SO 11. Oktober 2026",
       note: "Spezialtrainings werden separat kommuniziert.",
       endIso: "2026-10-11",
+    },
+    {
+      title: "Fasnachtsferien 2027",
+      dates: "SA 30. Januar – SO 14. Februar 2027",
+      note: "Spezialtrainings werden separat kommuniziert.",
+      endIso: "2027-02-14",
+    },
+    {
+      title: "Osterferien 2027",
+      dates: "FR 26. März – SO 11. April 2027",
+      note: "Spezialtrainings werden separat kommuniziert.",
+      endIso: "2027-04-11",
+    },
+    {
+      title: "Sommerferien 2027",
+      dates: "SA 3. Juli – SO 15. August 2027",
+      note: "Spezialtrainings werden separat kommuniziert.",
+      endIso: "2027-08-15",
+    },
+    {
+      title: "Herbstferien 2027",
+      dates: "SA 25. September – SO 10. Oktober 2027",
+      note: "Spezialtrainings werden separat kommuniziert.",
+      endIso: "2027-10-10",
+    },
+    {
+      title: "Weihnachtsferien 2027/28",
+      dates: "SA 18. Dezember 2027 – SO 2. Januar 2028",
+      note: "Kein reguläres Training. Am Mi 8. Dezember 2027 (Maria Empfängnis) ebenfalls trainingsfrei.",
+      endIso: "2028-01-02",
     },
   ].filter((h) => new Date(h.endIso) >= today);
 
@@ -175,7 +274,7 @@ export default function TrainingPage() {
           <div className="flex items-end justify-between flex-wrap gap-4">
             <div>
               <span className="text-xs font-bold uppercase tracking-[0.25em] text-brand-600">
-                Trainingsplan 2026
+                Trainingsplan 2026/27
               </span>
               <h2 className="mt-2 text-3xl font-black tracking-tight text-ink">
                 Kommende Trainings
@@ -192,6 +291,18 @@ export default function TrainingPage() {
           )}
           {augDez.length > 0 && (
             <PlanTable title="August – Dezember" rows={augDez} />
+          )}
+          {janMaerz2027.length > 0 && (
+            <PlanTable title="Januar – März 2027" rows={janMaerz2027} />
+          )}
+          {aprJuni2027.length > 0 && (
+            <PlanTable title="April – Juni 2027" rows={aprJuni2027} />
+          )}
+          {juliSept2027.length > 0 && (
+            <PlanTable title="Juli – September 2027" rows={juliSept2027} />
+          )}
+          {oktDez2027.length > 0 && (
+            <PlanTable title="Oktober – Dezember 2027" rows={oktDez2027} />
           )}
           {vereinstermine.length > 0 && (
             <PlanTable title="Vereinstermine" rows={vereinstermine} />

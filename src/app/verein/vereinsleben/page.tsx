@@ -4,17 +4,8 @@ import Link from "next/link";
 export const metadata = {
   title: "Vereinsleben",
   description:
-    "Vereinsleben beim VTCL: gemeinsame Anlässe neben dem Training, zuletzt der Glühwein-Abend am Trialplatz Luzern.",
+    "Vereinsleben beim VTCL: einmal im Jahr Zeit füreinander abseits des Trainings, etwa beim Glühwein-Abend am Trialplatz Luzern.",
 };
-
-const MITGEBRACHT = [
-  "Glühwein",
-  "Punsch",
-  "Lebkuchen",
-  "Kuchen",
-  "Knabbereien",
-  "Wasser & Süssgetränke",
-];
 
 type Foto = { src: string; alt: string; hoch?: boolean };
 
@@ -73,50 +64,33 @@ export default function VereinslebenPage() {
               <span className="text-gradient-gold">Mehr als Training.</span>
             </h1>
             <p className="mt-6 max-w-xl text-lg leading-relaxed text-white/85">
-              Beim VTCL gehören Kids, Eltern, Geschwister und Freunde dazu. Neben
-              dem Training treffen wir uns zu Anlässen, bei denen das Miteinander
-              im Mittelpunkt steht.
+              Bei uns steht das Trialfahren im Vordergrund. Einmal im Jahr nehmen
+              wir uns auch abseits des Trainings etwas Zeit füreinander. Wer Lust
+              hat, kann vorbeikommen, sich mit anderen Vereinsmitgliedern
+              austauschen und gemeinsam einen gemütlichen Abend verbringen. Ganz
+              unkompliziert und ohne Verpflichtungen.
             </p>
-
-            <dl className="mt-10 grid max-w-lg gap-3 sm:grid-cols-2">
-              <InfoTile icon={<KalenderIcon />} label="Zuletzt" value="Glühwein-Abend, 2. Dezember 2026" />
-              <InfoTile icon={<PinIcon />} label="Wo" value="Trialplatz Luzern" />
-            </dl>
           </div>
         </div>
       </section>
 
-      {/* Dank */}
+      {/* Glühwein-Abend */}
       <section className="relative bg-[#2a1236] pb-20 pt-4">
         <div aria-hidden className="pointer-events-none absolute inset-0 bg-ember-glow opacity-60" />
         <div className="relative mx-auto max-w-3xl px-6 lg:px-10">
           <div className="rounded-3xl bg-white p-8 text-center shadow-2xl shadow-[#1b0f2e]/30 ring-1 ring-amber-200/70 sm:p-10">
-            <span className="text-xs font-bold uppercase tracking-[0.25em] text-brand-600">
-              Glühwein-Abend · 2. Dezember 2026
-            </span>
-            <h2 className="mt-2 text-2xl font-black tracking-tight text-ink sm:text-3xl">
-              Danke, es war gemütlich!
+            <h2 className="text-2xl font-black tracking-tight text-ink sm:text-3xl">
+              Glühwein-Abend vom 2. Dezember 2026
             </h2>
             <p className="mx-auto mt-3 max-w-xl text-muted">
-              Am Feuer wärmen, plaudern und den Kids beim Training zuschauen: Der
-              Trialplatz war voller Leben, und dazu gab es den Blick auf die
-              verschneiten Berge. Schön, dass so viele von euch dabei waren.
+              Auch dieses Jahr haben wir uns in der Adventszeit auf dem
+              Trialplatz zu einem gemütlichen Glühwein-Abend getroffen. Bei
+              Glühwein, Punsch und Feuer gab es Gelegenheit, sich auch einmal
+              ausserhalb des Trainings zu unterhalten.
             </p>
-            <p className="mx-auto mt-3 max-w-xl text-muted">
-              Danke für alles Mitgebrachte. Ohne euch wäre der Tisch leer geblieben. Danke an alle, die gebacken,
-              eingekauft, Feuer gemacht und mitgefeiert haben. Genau so macht
-              Vereinsleben Freude.
+            <p className="mx-auto mt-3 max-w-xl font-semibold text-ink">
+              Schön war&apos;s! Hier ein paar Impressionen vom Abend.
             </p>
-            <ul className="mx-auto mt-6 flex max-w-xl flex-wrap justify-center gap-2">
-              {MITGEBRACHT.map((m) => (
-                <li
-                  key={m}
-                  className="rounded-full bg-brand-50 px-4 py-1.5 text-sm font-semibold text-brand-700 ring-1 ring-brand-100"
-                >
-                  {m}
-                </li>
-              ))}
-            </ul>
           </div>
         </div>
       </section>
@@ -199,31 +173,6 @@ export default function VereinslebenPage() {
   );
 }
 
-function InfoTile({
-  icon,
-  label,
-  value,
-}: {
-  icon: React.ReactNode;
-  label: string;
-  value: string;
-}) {
-  return (
-    <div className="flex items-center gap-3 rounded-2xl bg-white/10 px-4 py-3 ring-1 ring-white/15 backdrop-blur">
-      <span className="inline-flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-amber-300/20 text-amber-200">
-        {icon}
-      </span>
-      <div className="min-w-0">
-        <dt className="text-[10px] font-bold uppercase tracking-[0.25em] text-amber-200/80">
-          {label}
-        </dt>
-        <dd className="text-sm font-bold leading-snug text-white">{value}</dd>
-      </div>
-    </div>
-  );
-}
-
-/** Deterministische Schneeflocken ohne Math.random, damit Server und Client übereinstimmen. */
 function Schnee() {
   const flakes = Array.from({ length: 36 }, (_, i) => {
     const left = (i * 37 + 11) % 100;
@@ -279,23 +228,5 @@ function Sterne() {
         />
       ))}
     </div>
-  );
-}
-
-function KalenderIcon() {
-  return (
-    <svg viewBox="0 0 24 24" width={18} height={18} fill="none" stroke="currentColor" strokeWidth={2} strokeLinecap="round" strokeLinejoin="round">
-      <rect x="3" y="5" width="18" height="16" rx="2" />
-      <path d="M16 3v4M8 3v4M3 11h18" />
-    </svg>
-  );
-}
-
-function PinIcon() {
-  return (
-    <svg viewBox="0 0 24 24" width={18} height={18} fill="none" stroke="currentColor" strokeWidth={2} strokeLinecap="round" strokeLinejoin="round">
-      <path d="M12 21s-7-6.2-7-11a7 7 0 0 1 14 0c0 4.8-7 11-7 11z" />
-      <circle cx="12" cy="10" r="2.5" />
-    </svg>
   );
 }
