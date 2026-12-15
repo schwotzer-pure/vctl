@@ -4,9 +4,9 @@ import { PageHeader } from "@/components/page-header";
 export const dynamic = "force-dynamic";
 
 export const metadata = {
-  title: "Swisscup 2026",
+  title: "Swisscup",
   description:
-    "Swisscup Wettkampftermine 2026 – der VTCL ist an den nationalen Trial-Wettkämpfen dabei.",
+    "Swisscup Wettkampftermine – der VTCL ist an den nationalen Trial-Wettkämpfen dabei. Die Termine 2027 folgen im Februar.",
 };
 
 type Race = {
@@ -51,13 +51,19 @@ export default function SwissCupPage() {
   }).format(new Date());
   const upcomingRaces = races.filter((r) => r.iso >= todayISO);
   const nextRace = upcomingRaces[0] ?? null;
+  // Saison 2026 vorbei: Teaser für 2027 zeigen, bis die neuen Termine da sind.
+  const seasonOver = upcomingRaces.length === 0;
 
   return (
     <>
       <PageHeader
-        kicker="Swisscup 2026"
-        title="Sechs Wettkämpfe. Eine Saison."
-        subtitle="Vom Tessin bis in den Aargau: Der Swisscup bringt die Trial-Community schweizweit zusammen. Der VTCL ist dabei."
+        kicker={seasonOver ? "Swisscup 2027" : "Swisscup 2026"}
+        title={seasonOver ? "Die nächste Saison kommt." : "Sechs Wettkämpfe. Eine Saison."}
+        subtitle={
+          seasonOver
+            ? "Der Swisscup bringt die Trial-Community schweizweit zusammen. Die Wettkampftermine 2027 werden im Februar kommuniziert."
+            : "Vom Tessin bis in den Aargau: Der Swisscup bringt die Trial-Community schweizweit zusammen. Der VTCL ist dabei."
+        }
         video={{ src: "/hero.mp4", objectPosition: "center 30%" }}
       />
 
@@ -91,7 +97,7 @@ export default function SwissCupPage() {
               Kommende Termine
             </span>
             <h2 className="mt-2 text-3xl font-black tracking-tight text-ink">
-              Kalender 2026
+              {seasonOver ? "Kalender 2027" : "Kalender 2026"}
             </h2>
           </div>
         </div>
@@ -135,9 +141,25 @@ export default function SwissCupPage() {
             })}
           </ol>
         ) : (
-          <p className="text-muted">
-            Die Saison 2026 ist abgeschlossen. Bis nächstes Jahr!
-          </p>
+          <div className="rounded-3xl bg-ink px-8 py-12 text-white sm:px-14">
+            <p className="text-xs font-bold uppercase tracking-[0.25em] text-brand-300">
+              Swisscup 2027
+            </p>
+            <h3 className="mt-3 text-2xl font-black tracking-tight sm:text-3xl">
+              Termine folgen im Februar.
+            </h3>
+            <p className="mt-4 max-w-2xl text-sm leading-relaxed text-white/75">
+              Die Saison 2026 ist abgeschlossen – danke an alle Riders und
+              Helfer*innen! Die Wettkampftermine 2027 werden im Februar
+              kommuniziert. Bis dahin heisst es: jeden Mittwoch trainieren.
+            </p>
+            <Link
+              href="/training"
+              className="mt-8 inline-flex items-center gap-2 rounded-full bg-white px-7 py-3.5 text-sm font-bold uppercase tracking-wide text-ink transition hover:bg-brand-50"
+            >
+              Zum Trainingsplan
+            </Link>
+          </div>
         )}
       </section>
 
