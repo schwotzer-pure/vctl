@@ -88,7 +88,7 @@ export default function VereinslebenPage() {
       </section>
 
       {/* Zirkus Knie */}
-      <section className="relative bg-[#2a1236] pb-20 pt-4">
+      <section id="zirkus-knie" className="scroll-mt-20 relative bg-[#2a1236] pb-20 pt-4">
         <div aria-hidden className="pointer-events-none absolute inset-0 bg-ember-glow opacity-60" />
         <div className="relative mx-auto max-w-3xl px-6 lg:px-10">
           <div className="rounded-3xl bg-white p-8 text-center shadow-2xl shadow-[#1b0f2e]/30 ring-1 ring-amber-200/70 sm:p-10">
@@ -129,7 +129,7 @@ export default function VereinslebenPage() {
       </section>
 
       {/* Glühwein-Abend */}
-      <section className="mx-auto max-w-7xl border-t border-slate-200 px-6 pt-16 pb-16 lg:px-10">
+      <section id="gluehwein-abend" className="scroll-mt-20 mx-auto max-w-7xl border-t border-slate-200 px-6 pt-16 pb-16 lg:px-10">
         <div className="max-w-2xl">
           <span className="text-xs font-bold uppercase tracking-[0.25em] text-brand-600">
             Impressionen

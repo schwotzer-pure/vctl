@@ -211,10 +211,44 @@ export default function HomePage() {
         </div>
       </section>
 
+      {/* Zirkus Knie */}
+      <section className="mx-auto max-w-7xl px-6 lg:px-10 pb-8">
+        <Link
+          href="/verein/vereinsleben#zirkus-knie"
+          className="group grid overflow-hidden rounded-3xl bg-[#3b0a14] text-white ring-1 ring-slate-200 transition hover:shadow-xl hover:shadow-slate-900/20 md:grid-cols-2"
+        >
+          <div className="relative aspect-[4/3] md:aspect-auto md:min-h-[20rem]">
+            <Image
+              src="/images/zirkus-knie/00-zelt-pilatus.webp"
+              alt="Das beleuchtete Zelt des Zirkus Knie auf der Luzerner Allmend, dahinter der Pilatus"
+              fill
+              sizes="(max-width: 768px) 100vw, 50vw"
+              className="object-cover object-[75%_center] transition duration-500 ease-out group-hover:scale-[1.03]"
+            />
+          </div>
+          <div className="flex flex-col justify-center p-8 sm:p-12">
+            <span className="text-xs font-bold uppercase tracking-[0.25em] text-amber-300">
+              Vereinsausflug
+            </span>
+            <h2 className="mt-3 text-3xl font-black tracking-tight sm:text-4xl">
+              Zu Gast beim Zirkus Knie
+            </h2>
+            <p className="mt-4 text-white/80">
+              Am 16. Dezember waren rund 20 Kids und Eltern vom VTCL in der
+              Vorstellung. Herzlichen Dank an den Zirkus Knie für die Einladung!
+              Hier gibt es Bilder vom Abend.
+            </p>
+            <span className="mt-6 inline-flex items-center gap-2 text-sm font-bold uppercase tracking-wide text-amber-300">
+              Zu den Bildern <ArrowRight />
+            </span>
+          </div>
+        </Link>
+      </section>
+
       {/* Vereinsabend */}
       <section className="mx-auto max-w-7xl px-6 lg:px-10 pb-24">
         <Link
-          href="/verein/vereinsleben"
+          href="/verein/vereinsleben#gluehwein-abend"
           className="group grid overflow-hidden rounded-3xl bg-[#1c0f33] text-white ring-1 ring-slate-200 transition hover:shadow-xl hover:shadow-slate-900/20 md:grid-cols-2"
         >
           <div className="relative aspect-[4/3] md:aspect-auto md:min-h-[20rem]">
